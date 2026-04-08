@@ -1,0 +1,15 @@
+Scanner
+
+TOKEN(ID, "abs")
+TOKEN(LPAREN, "(")
+TOKEN(ID, "x")
+TOKEN(RPAREN, ")")
+TOKEN(MUL, "*")
+TOKEN(ID, "max")
+TOKEN(LPAREN, "(")
+TOKEN(ID, "x")
+TOKEN(ERR, ",")
+Caracter invalido
+
+Scanner no exitoso
+

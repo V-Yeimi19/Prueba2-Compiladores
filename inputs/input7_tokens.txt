@@ -1,0 +1,12 @@
+Scanner
+
+TOKEN(ID, "max")
+TOKEN(LPAREN, "(")
+TOKEN(NUM, "1")
+TOKEN(PLUS, "+")
+TOKEN(NUM, "5")
+TOKEN(ERR, ",")
+Caracter invalido
+
+Scanner no exitoso
+

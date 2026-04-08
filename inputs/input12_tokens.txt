@@ -1,0 +1,7 @@
+Scanner
+
+TOKEN(BOOL, "false")
+TOKEN(END)
+
+Scanner exitoso
+

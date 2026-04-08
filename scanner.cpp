@@ -9,14 +9,16 @@ using namespace std;
 // -----------------------------
 // Constructor
 // -----------------------------
-Scanner::Scanner(const char* s): input(s), first(0), current(0) { 
-    }
+Scanner::Scanner(const char *s) : input(s), first(0), current(0)
+{
+}
 
 // -----------------------------
 // Función auxiliar
 // -----------------------------
 
-bool is_white_space(char c) {
+bool is_white_space(char c)
+{
     return c == ' ' || c == '\n' || c == '\r' || c == '\t';
 }
 
@@ -24,16 +26,16 @@ bool is_white_space(char c) {
 // nextToken: obtiene el siguiente token
 // -----------------------------
 
-
-Token* Scanner::nextToken() {
-    Token* token;
+Token *Scanner::nextToken()
+{
+    Token *token;
 
     // Saltar espacios en blanco
-    while (current < input.length() && is_white_space(input[current])) 
+    while (current < input.length() && is_white_space(input[current]))
         current++;
 
     // Fin de la entrada
-    if (current >= input.length()) 
+    if (current >= input.length())
         return new Token(Token::END);
 
     char c = input[current];
@@ -41,45 +43,65 @@ Token* Scanner::nextToken() {
     first = current;
 
     // Números
-    if (isdigit(c)) {
+    if (isdigit(c))
+    {
         current++;
         while (current < input.length() && isdigit(input[current]))
             current++;
         token = new Token(Token::NUM, input, first, current - first);
     }
     // ID
-    else if (isalpha(c)) {
+    else if (isalpha(c))
+    {
         current++;
         while (current < input.length() && isalnum(input[current]))
             current++;
         string lexema = input.substr(first, current - first);
-        if (lexema=="sqrt") return new Token(Token::SQRT, input, first, current - first);
-        else return new Token(Token::ID, input, first, current - first);
+        if (lexema == "sqrt")
+            return new Token(Token::SQRT, input, first, current - first);
+        else if (lexema == "true" or lexema == "false")
+            return new Token(Token::BOOL, input, first, current - first);
+        else
+            return new Token(Token::ID, input, first, current - first);
     }
     // Operadores
-    else if (strchr("+/-*();=", c)) {
-        switch (c) {
-            case '+': token = new Token(Token::PLUS,  c); break;
-            case '-': token = new Token(Token::MINUS, c); break;
-            case '*': 
-            if (input[current+1]=='*')
+    else if (strchr("+/-*();=", c))
+    {
+        switch (c)
+        {
+        case '+':
+            token = new Token(Token::PLUS, c);
+            break;
+        case '-':
+            token = new Token(Token::MINUS, c);
+            break;
+        case '*':
+            if (input[current + 1] == '*')
             {
                 current++;
                 token = new Token(Token::POW, input, first, current + 1 - first);
             }
-            else{
-                token = new Token(Token::MUL,   c);
+            else
+            {
+                token = new Token(Token::MUL, c);
             }
             break;
-            case '/': token = new Token(Token::DIV,   c); break;
-            case '(': token = new Token(Token::LPAREN,c); break;
-            case ')': token = new Token(Token::RPAREN,c); break;
+        case '/':
+            token = new Token(Token::DIV, c);
+            break;
+        case '(':
+            token = new Token(Token::LPAREN, c);
+            break;
+        case ')':
+            token = new Token(Token::RPAREN, c);
+            break;
         }
         current++;
     }
 
     // Carácter inválido
-    else {
+    else
+    {
         token = new Token(Token::ERR, c);
         current++;
     }
@@ -87,53 +109,60 @@ Token* Scanner::nextToken() {
     return token;
 }
 
-
-
-
 // -----------------------------
 // Destructor
 // -----------------------------
-Scanner::~Scanner() { }
+Scanner::~Scanner() {}
 
 // -----------------------------
 // Función de prueba
 // -----------------------------
 
-void ejecutar_scanner(Scanner* scanner, const string& InputFile) {
-    Token* tok;
+void ejecutar_scanner(Scanner *scanner, const string &InputFile)
+{
+    Token *tok;
 
     // Crear nombre para archivo de salida
     string OutputFileName = InputFile;
     size_t pos = OutputFileName.find_last_of(".");
-    if (pos != string::npos) {
+    if (pos != string::npos)
+    {
         OutputFileName = OutputFileName.substr(0, pos);
     }
     OutputFileName += "_tokens.txt";
 
     ofstream outFile(OutputFileName);
-    if (!outFile.is_open()) {
+    if (!outFile.is_open())
+    {
         cerr << "Error: no se pudo abrir el archivo " << OutputFileName << endl;
         return;
     }
 
-    outFile << "Scanner\n" << endl;
+    outFile << "Scanner\n"
+            << endl;
 
-    while (true) {
+    while (true)
+    {
         tok = scanner->nextToken();
 
-        if (tok->type == Token::END) {
+        if (tok->type == Token::END)
+        {
             outFile << *tok << endl;
             delete tok;
-            outFile << "\nScanner exitoso" << endl << endl;
+            outFile << "\nScanner exitoso" << endl
+                    << endl;
             outFile.close();
             return;
         }
 
-        if (tok->type == Token::ERR) {
+        if (tok->type == Token::ERR)
+        {
             outFile << *tok << endl;
             delete tok;
-            outFile << "Caracter invalido" << endl << endl;
-            outFile << "Scanner no exitoso" << endl << endl;
+            outFile << "Caracter invalido" << endl
+                    << endl;
+            outFile << "Scanner no exitoso" << endl
+                    << endl;
             outFile.close();
             return;
         }
