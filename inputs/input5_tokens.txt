@@ -1,0 +1,20 @@
+Scanner
+
+TOKEN(MAX, "max")
+TOKEN(LPAREN, "(")
+TOKEN(NUM, "2")
+TOKEN(COMMA, ",")
+TOKEN(NUM, "8")
+TOKEN(COMMA, ",")
+TOKEN(NUM, "4")
+TOKEN(RPAREN, ")")
+TOKEN(PLUS, "+")
+TOKEN(NUM, "5")
+TOKEN(POW, "**")
+TOKEN(NUM, "2")
+TOKEN(MINUS, "-")
+TOKEN(BOOL, "false")
+TOKEN(END)
+
+Scanner exitoso
+

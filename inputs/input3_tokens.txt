@@ -1,0 +1,12 @@
+Scanner
+
+TOKEN(ABS, "abs")
+TOKEN(LPAREN, "(")
+TOKEN(NUM, "25")
+TOKEN(RPAREN, ")")
+TOKEN(PLUS, "+")
+TOKEN(NUM, "1")
+TOKEN(END)
+
+Scanner exitoso
+
