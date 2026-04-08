@@ -54,10 +54,12 @@ Token* Scanner::nextToken() {
             current++;
         string lexema = input.substr(first, current - first);
         if (lexema=="sqrt") return new Token(Token::SQRT, input, first, current - first);
+        else if (lexema=="abs") return new Token(Token::ABS, input, first, current - first);
+        else if (lexema=="max") return new Token(Token::MAX, input, first, current - first);
         else return new Token(Token::ID, input, first, current - first);
     }
     // Operadores
-    else if (strchr("+/-*();=", c)) {
+    else if (strchr("+/-*();=,", c)) {
         switch (c) {
             case '+': token = new Token(Token::PLUS,  c); break;
             case '-': token = new Token(Token::MINUS, c); break;
@@ -74,6 +76,7 @@ Token* Scanner::nextToken() {
             case '/': token = new Token(Token::DIV,   c); break;
             case '(': token = new Token(Token::LPAREN,c); break;
             case ')': token = new Token(Token::RPAREN,c); break;
+            case ',': token = new Token(Token::COMMA, c); break;
         }
         current++;
     }
