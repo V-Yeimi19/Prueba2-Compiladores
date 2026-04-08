@@ -61,7 +61,7 @@ Token *Scanner::nextToken()
         if (lexema == "sqrt")
             return new Token(Token::SQRT, input, first, current - first);
         else if (lexema == "true" or lexema == "false")
-            return new Token(Token::BOOL, input, first, current - first);
+            return new Token(Token::BOOLEANO, input, first, current - first);
         else if (lexema == "abs")
             return new Token(Token::ABS, input, first, current - first);
         else if (lexema == "max")

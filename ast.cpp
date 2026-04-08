@@ -105,29 +105,10 @@ void SqrtExp::toDot(ostream &out, int &id) const
     }
 }
 
-void IdExp::toDot(ostream &out, int &id) const
-{
-    int myId = id++;
-    out << "  node" << myId << " [label=\"" << value << "\"];\n";
-}
-
 void BoolExp::toDot(ostream &out, int &id) const
 {
     int myId = id++;
     out << "  node" << myId << " [label=\"" << (value ? "true" : "false") << "\"];\n";
-}
-
-void AbsExp::toDot(ostream &out, int &id) const
-{
-    int myId = id++;
-    out << "  node" << myId << " [label=\"abs\"];\n";
-
-    if (value)
-    {
-        int childId = id;
-        value->toDot(out, id);
-        out << "  node" << myId << " -> node" << childId << ";\n";
-    }
 }
 
 void MaxExp::toDot(ostream &out, int &id) const
@@ -153,4 +134,23 @@ void MaxExp::toDot(ostream &out, int &id) const
         right->toDot(out, id);
         out << "  node" << myId << " -> node" << childId << ";\n";
     }
+}
+
+void AbsExp::toDot(ostream &out, int &id) const
+{
+    int myId = id++;
+    out << "  node" << myId << " [label=\"abs\"];\n";
+
+    if (value)
+    {
+        int childId = id;
+        value->toDot(out, id);
+        out << "  node" << myId << " -> node" << childId << ";\n";
+    }
+}
+
+void IdExp::toDot(ostream &out, int &id) const
+{
+    int myId = id++;
+    out << "  node" << myId << " [label=\"" << value << "\"];\n";
 }

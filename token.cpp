@@ -67,8 +67,8 @@ ostream &operator<<(ostream &outs, const Token &tok)
     case Token::ERR:
         outs << "TOKEN(ERR, \"" << tok.text << "\")";
         break;
-    case Token::BOOL:
-        outs << "TOKEN(BOOL, \"" << tok.text << "\")";
+    case Token::BOOLEANO:
+        outs << "TOKEN(BOOLEANO, \"" << tok.text << "\")";
         break;
     case Token::END:
         outs << "TOKEN(END)";

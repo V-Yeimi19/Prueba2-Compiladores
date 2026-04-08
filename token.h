@@ -12,22 +12,22 @@ public:
     // Tipos de token
     enum Type
     {
-        PLUS,   // +
-        MINUS,  // -
-        MUL,    // *
-        DIV,    // /
-        POW,    // **
-        LPAREN, // (
-        RPAREN, // )
-        SQRT,   // sqrt
-        ABS,    // abs
-        MAX,    // max
-        COMMA,  // ,
-        NUM,    // Número
-        ERR,    // Error
-        ID,     // ID
-        BOOL,   // booleano
-        END     // Fin de entrada
+        PLUS,     // +
+        MINUS,    // -
+        MUL,      // *
+        DIV,      // /
+        POW,      // **
+        LPAREN,   // (
+        RPAREN,   // )
+        SQRT,     // sqrt
+        COMMA,    // ,
+        NUM,      // Número
+        ERR,      // Error
+        ABS,      // abs
+        ID,       // ID
+        BOOLEANO, // booleano
+        MAX,      // max
+        END       // Fin de entrada
     };
 
     // Atributos

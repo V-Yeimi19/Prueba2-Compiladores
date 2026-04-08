@@ -1,7 +1,0 @@
-Scanner
-
-TOKEN(BOOL, "true")
-TOKEN(END)
-
-Scanner exitoso
-
