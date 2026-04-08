@@ -155,6 +155,24 @@ Exp *Parser::parseF()
         match(Token::RPAREN);
         return new SqrtExp(e);
     }
+    else if (match(Token::ABS))
+    {   
+        match(Token::LPAREN);
+        e = parseCE();
+        match(Token::RPAREN);
+        return new AbsExp(e);
+    }
+    else if (match(Token::MAX))
+    {   
+        match(Token::LPAREN);
+        Exp* l = parseCE();
+        match(Token::COMMA);
+        Exp* m = parseCE();
+        match(Token::COMMA);
+        Exp* r = parseCE();
+        match(Token::RPAREN);
+        return new MaxExp(l, m, r);
+    }
     else if (match(Token::ID))
     {
         return new IdExp(previous->text);

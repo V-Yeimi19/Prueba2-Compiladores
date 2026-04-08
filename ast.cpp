@@ -55,6 +55,17 @@ BoolExp::BoolExp(bool v) : value(v) {}
 
 BoolExp::~BoolExp() {}
 
+// ------------------ AbsExp ------------------
+AbsExp::AbsExp(Exp *v) : value(v) {}
+
+AbsExp::~AbsExp() {}
+
+// ------------------ MaxExp ------------------
+MaxExp::MaxExp(Exp *l, Exp *m, Exp *r)
+    : left(l), mid(m), right(r) {}
+
+MaxExp::~MaxExp() {}
+
 void BinaryExp::toDot(ostream &out, int &id) const
 {
     int myId = id++;
@@ -104,4 +115,42 @@ void BoolExp::toDot(ostream &out, int &id) const
 {
     int myId = id++;
     out << "  node" << myId << " [label=\"" << (value ? "true" : "false") << "\"];\n";
+}
+
+void AbsExp::toDot(ostream &out, int &id) const
+{
+    int myId = id++;
+    out << "  node" << myId << " [label=\"abs\"];\n";
+
+    if (value)
+    {
+        int childId = id;
+        value->toDot(out, id);
+        out << "  node" << myId << " -> node" << childId << ";\n";
+    }
+}
+
+void MaxExp::toDot(ostream &out, int &id) const
+{
+    int myId = id++;
+    out << "  node" << myId << " [label=\"max\"];\n";
+
+    if (left)
+    {
+        int childId = id;
+        left->toDot(out, id);
+        out << "  node" << myId << " -> node" << childId << ";\n";
+    }
+    if (mid)
+    {
+        int childId = id;
+        mid->toDot(out, id);
+        out << "  node" << myId << " -> node" << childId << ";\n";
+    }
+    if (right)
+    {
+        int childId = id;
+        right->toDot(out, id);
+        out << "  node" << myId << " -> node" << childId << ";\n";
+    }
 }

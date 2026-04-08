@@ -49,6 +49,15 @@ ostream &operator<<(ostream &outs, const Token &tok)
     case Token::SQRT:
         outs << "TOKEN(SQRT, \"" << tok.text << "\")";
         break;
+    case Token::ABS:
+        outs << "TOKEN(ABS, \"" << tok.text << "\")";
+        break;
+    case Token::MAX:
+        outs << "TOKEN(MAX, \"" << tok.text << "\")";
+        break;
+    case Token::COMMA:
+        outs << "TOKEN(COMMA, \"" << tok.text << "\")";
+        break;
     case Token::ID:
         outs << "TOKEN(ID, \"" << tok.text << "\")";
         break;

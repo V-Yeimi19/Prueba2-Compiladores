@@ -78,4 +78,25 @@ public:
     void toDot(std::ostream &out, int &id) const override;
 };
 
+class AbsExp : public Exp
+{
+public:
+    Exp *value;
+    AbsExp(Exp *v);
+    ~AbsExp();
+    void toDot(std::ostream &out, int &id) const override;
+};
+
+// Max operador ternario
+class MaxExp : public Exp
+{
+public:
+    Exp *left;
+    Exp *mid;
+    Exp *right;
+    MaxExp(Exp *l, Exp *m, Exp *r);
+    ~MaxExp();
+    void toDot(std::ostream &out, int &id) const override;
+};
+
 #endif // AST_H

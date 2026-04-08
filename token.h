@@ -20,6 +20,9 @@ public:
         LPAREN, // (
         RPAREN, // )
         SQRT,   // sqrt
+        ABS,    // abs
+        MAX,    // max
+        COMMA,  // ,
         NUM,    // Número
         ERR,    // Error
         ID,     // ID
